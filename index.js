@@ -25,6 +25,31 @@ app.get("/data", async (req, res) => {
     return;
 })
 
+app.get("/data/:channel", async (req, res) => {
+    let channel = (req.params.channel);
+    if (channel == "bbc") {
+        const bbc = await getNewsBBC();
+        console.log("bbc done");
+        res.json(bbc);
+        return;
+    }
+    else if (channel == "ndtv") {
+        const ndtv = await getNewsNDTV();
+        console.log("ndtv done");
+        res.json(ndtv);
+        return;
+    }
+    else if (channel == "the_hindu") {
+        const theHindu = await getNewsTHEHINDU();
+        console.log("the hindu done");
+        res.json(theHindu);
+        return;
+    }
+    res.status(400);
+    res.json();
+    return;
+})
+
 app.listen(process.env.PORT || 3003, () => {
     console.log("deployed 2 on http://localhost:3003/");
 })
